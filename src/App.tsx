@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { SEO_META, SPECIALTIES, type PageId } from './data/siteContent';
+import {
+  DEFAULT_SITE_URL,
+  DESTINATIONS,
+  PAGE_PATHS,
+  SEO_META,
+  SPECIALTIES,
+  getPageFromPath,
+  type PageId,
+} from './data/siteContent';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -7,6 +15,7 @@ import { HomePage } from './pages/HomePage';
 import {
   AboutPage,
   ContactPage,
+  DestinationDetailPage,
   DestinationsPage,
   DisclaimersPage,
   FaqsPage,
@@ -15,63 +24,74 @@ import {
   TreatmentInKenyaPage,
 } from './pages/SubPages';
 
-const VALID_PAGES = new Set<PageId>([
-  'home',
-  'about',
-  'treatment-abroad',
-  'treatment-in-kenya',
-  'destinations',
-  'oncology',
-  'cardiology',
-  'renal-care',
-  'ivf',
-  'faqs',
-  'contact',
-  'disclaimers',
-]);
+interface AppProps {
+  initialPage?: PageId;
+}
 
-function parsePageFromHash(): PageId {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim() as PageId;
-  return VALID_PAGES.has(raw) ? raw : 'home';
+function resolveInitialPage(initialPage?: PageId): PageId {
+  if (initialPage) return initialPage;
+  if (typeof window !== 'undefined') {
+    // Support legacy hash links smoothly by mapping them to clean URLs
+    if (window.location.hash.startsWith('#/')) {
+      const legacyPath = window.location.hash.slice(1);
+      const mapped = getPageFromPath(legacyPath);
+      window.history.replaceState({}, '', PAGE_PATHS[mapped]);
+      return mapped;
+    }
+    return getPageFromPath(window.location.pathname);
+  }
+  return 'home';
 }
 
 function updateSeoTags(page: PageId) {
   const meta = SEO_META[page];
   document.title = meta.title;
 
-  const setMeta = (selector: string, content: string) => {
+  const origin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : DEFAULT_SITE_URL;
+  const canonicalUrl = `${origin}${PAGE_PATHS[page]}`;
+
+  const setMeta = (selector: string, attr: string, content: string) => {
     const el = document.querySelector(selector);
     if (el) {
-      el.setAttribute('content', content);
+      el.setAttribute(attr, content);
     }
   };
 
-  setMeta('meta[name="description"]', meta.description);
-  setMeta('meta[property="og:title"]', meta.title);
-  setMeta('meta[property="og:description"]', meta.description);
-  setMeta('meta[name="twitter:title"]', meta.title);
-  setMeta('meta[name="twitter:description"]', meta.description);
+  setMeta('meta[name="description"]', 'content', meta.description);
+  setMeta('meta[property="og:title"]', 'content', meta.title);
+  setMeta('meta[property="og:description"]', 'content', meta.description);
+  setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+  setMeta('meta[name="twitter:title"]', 'content', meta.title);
+  setMeta('meta[name="twitter:description"]', 'content', meta.description);
+  setMeta('link[rel="canonical"]', 'href', canonicalUrl);
 }
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>(() => parsePageFromHash());
+export default function App({ initialPage }: AppProps) {
+  const [currentPage, setCurrentPage] = useState<PageId>(() =>
+    resolveInitialPage(initialPage)
+  );
 
   const navigate = useCallback((page: PageId) => {
     setCurrentPage(page);
-    const targetHash = page === 'home' ? '#/' : `#/${page}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
+    if (typeof window !== 'undefined') {
+      const targetPath = PAGE_PATHS[page];
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ page }, '', targetPath);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setCurrentPage(parsePageFromHash());
+    const onPopState = () => {
+      setCurrentPage(getPageFromPath(window.location.pathname));
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   useEffect(() => {
@@ -86,6 +106,19 @@ export default function App() {
     if (currentPage === 'faqs') return <FaqsPage onNavigate={navigate} />;
     if (currentPage === 'contact') return <ContactPage onNavigate={navigate} />;
     if (currentPage === 'disclaimers') return <DisclaimersPage onNavigate={navigate} />;
+
+    if (currentPage === 'destinations-kenya') {
+      const dest = DESTINATIONS.find((d) => d.id === 'kenya')!;
+      return <DestinationDetailPage destination={dest} onNavigate={navigate} />;
+    }
+    if (currentPage === 'destinations-india') {
+      const dest = DESTINATIONS.find((d) => d.id === 'india')!;
+      return <DestinationDetailPage destination={dest} onNavigate={navigate} />;
+    }
+    if (currentPage === 'destinations-turkiye') {
+      const dest = DESTINATIONS.find((d) => d.id === 'turkiye')!;
+      return <DestinationDetailPage destination={dest} onNavigate={navigate} />;
+    }
 
     const matchedSpecialty = SPECIALTIES.find((s) => s.id === currentPage);
     if (matchedSpecialty) {

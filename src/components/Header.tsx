@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { CONTACT, type PageId } from '../data/siteContent';
+import { AppLink } from './AppLink';
 
 interface HeaderProps {
   currentPage: PageId;
@@ -27,13 +28,13 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
     <header className="sticky top-0 z-40 bg-[#F5FBF8]/95 backdrop-blur-md border-b border-[#C6E2D5]">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line brand wordmark only */}
-        <button
-          type="button"
-          onClick={() => handleNav('home')}
+        <AppLink
+          page="home"
+          onNavigate={handleNav}
           className="font-display text-xl font-semibold tracking-tight text-[#064E3B] whitespace-nowrap shrink-0 hover:text-[#047857] transition-colors"
         >
           {CONTACT.shortName}
-        </button>
+        </AppLink>
 
         {/* Zone 2: 5 concise single-line nav links */}
         <nav
@@ -47,12 +48,17 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                 (currentPage === 'oncology' ||
                   currentPage === 'cardiology' ||
                   currentPage === 'renal-care' ||
-                  currentPage === 'ivf'));
+                  currentPage === 'ivf')) ||
+              (item.id === 'destinations' &&
+                (currentPage === 'destinations-kenya' ||
+                  currentPage === 'destinations-india' ||
+                  currentPage === 'destinations-turkiye'));
             return (
-              <button
+              <AppLink
                 key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
+                page={item.id}
+                onNavigate={handleNav}
+                aria-current={currentPage === item.id ? 'page' : undefined}
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors hover:text-[#064E3B] ${
                   isActive ? 'text-[#047857]' : ''
                 }`}
@@ -64,20 +70,20 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
-              </button>
+              </AppLink>
             );
           })}
         </nav>
 
         {/* Zone 3: 1 primary action */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => handleNav('contact')}
+          <AppLink
+            page="contact"
+            onNavigate={handleNav}
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors whitespace-nowrap shrink-0 shadow-xs"
           >
             Start Enquiry
-          </button>
+          </AppLink>
 
           <button
             type="button"
@@ -95,45 +101,45 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
       {mobileOpen && (
         <div className="md:hidden border-t border-[#C6E2D5] bg-[#F5FBF8] px-6 py-4 animate-fade-slide">
           <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#D7ECE2]">
-            <button
-              type="button"
-              onClick={() => handleNav('home')}
+            <AppLink
+              page="home"
+              onNavigate={handleNav}
               className={`py-3 text-left text-base font-medium ${
                 currentPage === 'home' ? 'text-[#047857]' : 'text-[#0B291E]'
               }`}
             >
               Home
-            </button>
+            </AppLink>
             {NAV_ITEMS.map((item) => (
-              <button
+              <AppLink
                 key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
+                page={item.id}
+                onNavigate={handleNav}
                 className={`py-3 text-left text-base font-medium ${
                   currentPage === item.id ? 'text-[#047857]' : 'text-[#0B291E]'
                 }`}
               >
                 {item.label}
-              </button>
+              </AppLink>
             ))}
-            <button
-              type="button"
-              onClick={() => handleNav('disclaimers')}
+            <AppLink
+              page="disclaimers"
+              onNavigate={handleNav}
               className={`py-3 text-left text-base font-medium ${
                 currentPage === 'disclaimers' ? 'text-[#047857]' : 'text-[#0B291E]'
               }`}
             >
               Patient Safety &amp; Privacy
-            </button>
+            </AppLink>
           </nav>
           <div className="mt-4 pt-4 border-t border-[#C6E2D5]">
-            <button
-              type="button"
-              onClick={() => handleNav('contact')}
-              className="w-full py-3 px-5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors"
+            <AppLink
+              page="contact"
+              onNavigate={handleNav}
+              className="w-full inline-flex items-center justify-center py-3 px-5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors"
             >
               Start Enquiry
-            </button>
+            </AppLink>
           </div>
         </div>
       )}

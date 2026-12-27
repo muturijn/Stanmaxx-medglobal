@@ -4,6 +4,9 @@ export type PageId =
   | 'treatment-abroad'
   | 'treatment-in-kenya'
   | 'destinations'
+  | 'destinations-kenya'
+  | 'destinations-india'
+  | 'destinations-turkiye'
   | 'oncology'
   | 'cardiology'
   | 'renal-care'
@@ -11,6 +14,40 @@ export type PageId =
   | 'faqs'
   | 'contact'
   | 'disclaimers';
+
+export const DEFAULT_SITE_URL =
+  'https://ais-pre-nyeicrq6m7bfhvrsni4pt3-86732753669.europe-west1.run.app';
+
+export const PAGE_PATHS: Record<PageId, string> = {
+  home: '/',
+  about: '/about',
+  'treatment-abroad': '/treatment-abroad',
+  'treatment-in-kenya': '/in-kenya',
+  destinations: '/destinations',
+  'destinations-kenya': '/destinations/kenya',
+  'destinations-india': '/destinations/india',
+  'destinations-turkiye': '/destinations/turkiye',
+  oncology: '/oncology',
+  cardiology: '/cardiology',
+  'renal-care': '/renal-care',
+  ivf: '/ivf',
+  faqs: '/faqs',
+  contact: '/contact',
+  disclaimers: '/disclaimers',
+};
+
+export const ALL_PAGES: PageId[] = Object.keys(PAGE_PATHS) as PageId[];
+
+const PATH_TO_PAGE: Record<string, PageId> = {
+  ...Object.fromEntries(ALL_PAGES.map((id) => [PAGE_PATHS[id], id])),
+  // Friendly alias if a visitor lands on the old path variant
+  '/treatment-in-kenya': 'treatment-in-kenya',
+};
+
+export function getPageFromPath(pathname: string): PageId {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  return PATH_TO_PAGE[normalized] || 'home';
+}
 
 export const CONTACT = {
   companyName: 'STANMAXX MEDGLOBAL LTD',
@@ -85,62 +122,77 @@ export const SEO_META: Record<PageId, SeoMeta> = {
   home: {
     title: 'Stanmaxx Medglobal | Medical Tourism Kenya & Treatment Abroad',
     description:
-      'Medical travel coordination from Kenya to India and Türkiye, plus international patient support for those seeking treatment in Kenya.',
+      'Medical travel coordination from Kenya to India and Türkiye, plus international patient support in Nairobi. Free medical opinion in 24–48 hrs.',
   },
   about: {
     title: 'About Stanmaxx Medglobal | Medical Travel Coordination Nairobi',
     description:
-      'Learn about Stanmaxx Medglobal Ltd, a Nairobi-based medical tourism and international patient coordination company.',
+      'Learn about Stanmaxx Medglobal Ltd in Westlands, Nairobi — vision, mission, values, and transparent cross-border patient coordination.',
   },
   'treatment-abroad': {
     title: 'Medical Treatment Abroad from Kenya | India & Türkiye',
     description:
-      'Explore medical travel support from Kenya for specialist consultations and treatment options in India and Türkiye.',
+      'Explore specialist consultation coordination from Kenya to India and Türkiye with upfront estimates and a free medical opinion in 24–48 hrs.',
   },
   'treatment-in-kenya': {
     title: 'Medical Treatment in Kenya for International Patients',
     description:
-      'Patient coordination support for people from South Sudan, Uganda, Tanzania, Somalia, Ethiopia and DRC seeking healthcare in Kenya.',
+      'Patient coordination in Nairobi for visitors from South Sudan, Uganda, Tanzania, Somalia, Ethiopia, and DRC seeking healthcare in Kenya.',
   },
   destinations: {
     title: 'Medical Tourism Destinations | Kenya, India & Türkiye',
     description:
-      'Discover medical travel coordination and international patient support across Kenya, India and Türkiye.',
+      'Compare medical travel coordination across Kenya, India, and Türkiye with visa guidance, travel logistics, and specialist enquiry support.',
+  },
+  'destinations-kenya': {
+    title: 'Kenya Medical Travel Coordination | Nairobi Regional Hub',
+    description:
+      'Explore Nairobi specialist consultation coordination, appointments, transfers, and family stays for patients travelling to Kenya.',
+  },
+  'destinations-india': {
+    title: 'Medical Treatment in India from Kenya | Stanmaxx Medglobal',
+    description:
+      'Coordinate oncology, cardiology, renal care, and IVF enquiries in India from Kenya with visa guidance and a free opinion in 24–48 hrs.',
+  },
+  'destinations-turkiye': {
+    title: 'Medical Treatment in Türkiye from Kenya | Stanmaxx Medglobal',
+    description:
+      'Explore specialist enquiries in Türkiye for oncology, cardiovascular care, and fertility with travel and accommodation coordination.',
   },
   oncology: {
     title: 'Cancer Treatment Abroad | Oncology Consultation Coordination',
     description:
-      'Coordinate enquiries for oncology consultations and cancer treatment options with healthcare providers abroad.',
+      'Coordinate oncology consultations, report reviews, and second-opinion enquiries in India, Türkiye, and Kenya with confidential handling.',
   },
   cardiology: {
     title: 'Heart Treatment Abroad | Cardiology Consultation Coordination',
     description:
-      'Explore cardiac specialist consultations and treatment enquiries in selected medical destinations.',
+      'Coordinate cardiac specialist evaluations, valve and heart surgery enquiries in India, Türkiye, and Kenya with free review in 24–48 hrs.',
   },
   'renal-care': {
     title: 'Kidney Treatment Abroad | Dialysis & Transplant Enquiries',
     description:
-      'Coordinate enquiries for nephrology, dialysis and kidney transplant assessment with appropriate providers.',
+      'Coordinate nephrology consultations, dialysis planning, and kidney transplant assessments with appropriate providers abroad and in Kenya.',
   },
   ivf: {
     title: 'IVF Treatment Abroad | Fertility Care Coordination',
     description:
-      'Explore fertility consultations and IVF treatment enquiries with selected healthcare providers.',
+      'Confidential fertility assessment and IVF consultation coordination across India, Türkiye, and Kenya with travel and stay support.',
   },
   faqs: {
     title: 'Frequently Asked Questions | Stanmaxx Medglobal',
     description:
-      'Clear answers about medical travel coordination, hospital enquiries, medical visas, costs, patient privacy and safety.',
+      'Clear answers on medical travel coordination, hospital enquiries, medical visas, costs, record privacy, emergencies, and getting started.',
   },
   contact: {
     title: 'Contact Stanmaxx Medglobal | Medical Tourism Nairobi',
     description:
-      'Contact Stanmaxx Medglobal Ltd in Westlands, Nairobi for medical travel and international patient coordination.',
+      'Contact Stanmaxx Medglobal Ltd in Westlands, Nairobi on +254 799 638 346 or stanmaxx4@gmail.com for patient coordination support.',
   },
   disclaimers: {
-    title: 'Patient Safety, Privacy & Service Disclaimers | Stanmaxx Medglobal',
+    title: 'Safety, Privacy & Disclaimers | Stanmaxx Medglobal',
     description:
-      'Important information about medical coordination services, clinical responsibility, hospital verification and patient data privacy.',
+      'Read important details on coordination scope, clinical responsibility, hospital verification, and patient health data privacy standards.',
   },
 };
 
@@ -280,8 +332,12 @@ export interface DestinationItem {
   subtitle: string;
   image: string;
   imageAlt: string;
+  horizonImage: string;
+  horizonAlt: string;
   summary: string;
+  overview: string;
   highlights: string[];
+  travelNotes: string[];
   targetPage: PageId;
 }
 
@@ -292,15 +348,24 @@ export const DESTINATIONS: DestinationItem[] = [
     subtitle: 'East Africa & Horn of Africa Regional Hub',
     image: IMAGES.destinationKenya,
     imageAlt: 'Modern specialist medical center in Westlands, Nairobi, surrounded by morning greenery',
+    horizonImage: IMAGES.kenyaCorridor,
+    horizonAlt: 'Aerial morning view of tree-lined green boulevards and modern skyline in Westlands, Nairobi',
     summary:
       'A regional healthcare destination for patients from East Africa and the Horn of Africa. We facilitate enquiries and access coordination with suitable hospitals and specialists in Nairobi and other locations.',
+    overview:
+      'Nairobi is a welcoming regional hub for specialist consultations and diagnostic reviews for patients travelling from South Sudan, Uganda, Tanzania, DRC, Somalia, Ethiopia, and beyond. Our Westlands team coordinates hospital enquiries, appointments, transfers, accommodation, and follow-up logistics.',
     highlights: [
       'Specialist consultations and second opinions in Nairobi',
       'Regional accessibility for neighbouring African countries',
       'English-speaking healthcare professionals at many facilities',
       'Coordination across diagnostic and specialist services',
     ],
-    targetPage: 'treatment-in-kenya',
+    travelNotes: [
+      'Direct regional flight connections into Jomo Kenyatta International Airport (Nairobi).',
+      'Entry and visa requirements should be verified with official Kenyan immigration portals before travel.',
+      'Serviced apartments and hotel options near Westlands and major Nairobi medical districts can be coordinated.',
+    ],
+    targetPage: 'destinations-kenya',
   },
   {
     id: 'india',
@@ -308,15 +373,24 @@ export const DESTINATIONS: DestinationItem[] = [
     subtitle: 'Multi-Specialty International Destination',
     image: IMAGES.destinationIndia,
     imageAlt: 'Contemporary international specialty hospital pavilion in India with landscaped courtyard',
+    horizonImage: IMAGES.indiaCourtyard,
+    horizonAlt: 'Tranquil modern stone courtyard and landscaped garden pavilion in India',
     summary:
       'Patients can explore specialist healthcare options in oncology, cardiology, renal care, transplantation, fertility and other specialties. We coordinate hospital enquiries and medical travel arrangements.',
+    overview:
+      'For Kenyan and regional patients exploring specialist consultations abroad, India offers a wide range of multi-specialty hospitals. With your consent, we submit medical reports to request a free preliminary medical opinion in 24–48 hrs and direct provider cost estimates before you book travel.',
     highlights: [
       'Oncology and cancer care consultation enquiries',
       'Cardiology, cardiac surgery and valve evaluations',
       'Nephrology, dialysis and kidney transplant assessments',
       'Fertility assessments and IVF consultation coordination',
     ],
-    targetPage: 'treatment-abroad',
+    travelNotes: [
+      'Medical visa applications generally require an invitation letter from the receiving facility and supporting medical summaries.',
+      'We coordinate airport transfers, nearby family stays, and language support options through relevant providers.',
+      'Final clinical recommendations, timelines, and treatment bills are issued directly by the treating hospital.',
+    ],
+    targetPage: 'destinations-india',
   },
   {
     id: 'turkiye',
@@ -324,15 +398,24 @@ export const DESTINATIONS: DestinationItem[] = [
     subtitle: 'Cross-Continental Specialist Care',
     image: IMAGES.destinationTurkiye,
     imageAlt: 'Contemporary international healthcare campus overlooking calm water in Istanbul, Türkiye',
+    horizonImage: IMAGES.istanbulHorizon,
+    horizonAlt: 'Golden morning view over calm Bosphorus water and modern limestone terrace in Istanbul, Türkiye',
     summary:
       'We assist patients exploring specialist healthcare services in Türkiye, including oncology, cardiovascular care, fertility services and other specialties.',
+    overview:
+      'Türkiye connects East Africa and Europe with convenient international flight access through Istanbul. Stanmaxx Medglobal helps coordinate hospital enquiries, independent report reviews, preliminary provider estimates, accommodation, and caregiver travel arrangements.',
     highlights: [
       'Oncology and multidisciplinary review enquiries',
       'Cardiovascular consultation and surgical enquiries',
       'Fertility and assisted reproduction consultations',
       'Medical visa guidance, flights and accommodation coordination',
     ],
-    targetPage: 'treatment-abroad',
+    travelNotes: [
+      'Check current Turkish visa and entry requirements well in advance of proposed travel dates.',
+      'Interpretation coordination can be arranged where available alongside appointment scheduling.',
+      'Hospital accreditation, licensing, and availability are verified individually for every enquiry.',
+    ],
+    targetPage: 'destinations-turkiye',
   },
 ];
 

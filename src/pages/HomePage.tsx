@@ -25,6 +25,7 @@ import { ResilientImage } from '../components/ResilientImage';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { SpecialtyIcon } from '../components/SpecialtyIcon';
+import { AppLink } from '../components/AppLink';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
@@ -121,14 +122,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
+                <AppLink
+                  page="contact"
+                  onNavigate={onNavigate}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-[#053D2E] bg-white hover:bg-[#ECFDF5] rounded-md transition-all duration-200 hover:-translate-y-0.5 shadow-md shadow-[#053D2E]/25 whitespace-nowrap"
                 >
                   Start an Enquiry
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </AppLink>
                 <a
                   href={buildWhatsAppUrl()}
                   target="_blank"
@@ -278,37 +279,37 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   hospital enquiries, preliminary estimates, visa guidance and travel arrangements.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('treatment-abroad')}
+                  <AppLink
+                    page="treatment-abroad"
+                    onNavigate={onNavigate}
                     className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors whitespace-nowrap"
                   >
                     Explore Treatment Abroad
                     <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('contact')}
+                  </AppLink>
+                  <AppLink
+                    page="contact"
+                    onNavigate={onNavigate}
                     className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#064E3B] bg-[#EFF7F3] hover:bg-[#DCEEE5] rounded-md transition-colors whitespace-nowrap"
                   >
                     Prepare Enquiry
-                  </button>
+                  </AppLink>
                 </div>
               </div>
               <div className="lg:col-span-5 grid grid-cols-2 gap-3 text-sm">
                 {SPECIALTIES.map((spec) => (
-                  <button
+                  <AppLink
                     key={spec.id}
-                    type="button"
-                    onClick={() => onNavigate(spec.id)}
-                    className="text-left p-4 rounded-lg bg-[#EFF7F3] hover:bg-[#DCEEE5] border border-[#C6E2D5] transition-all hover:-translate-y-0.5 space-y-2"
+                    page={spec.id}
+                    onNavigate={onNavigate}
+                    className="block text-left p-4 rounded-lg bg-[#EFF7F3] hover:bg-[#DCEEE5] border border-[#C6E2D5] transition-all hover:-translate-y-0.5 space-y-2"
                   >
                     <div className="flex items-center justify-between text-[#047857]">
                       <SpecialtyIcon id={spec.id} className="w-5 h-5" />
                       <span className="text-xs tabular-nums">{spec.index}</span>
                     </div>
                     <span className="block font-medium text-[#064E3B]">{spec.shortTitle}</span>
-                  </button>
+                  </AppLink>
                 ))}
               </div>
             </div>
@@ -330,14 +331,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   airport transfers, accommodation, interpretation and follow-up support.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('treatment-in-kenya')}
+                  <AppLink
+                    page="treatment-in-kenya"
+                    onNavigate={onNavigate}
                     className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors whitespace-nowrap"
                   >
                     Explore Treatment in Kenya
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </AppLink>
                   <a
                     href={buildWhatsAppUrl(
                       'Hello Stanmaxx Medglobal, I am travelling to Kenya for medical care and would like coordination support.'
@@ -378,14 +379,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Select any service card below to see what is included in our coordination process.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
+            <AppLink
+              page="about"
+              onNavigate={onNavigate}
               className="self-start md:self-auto inline-flex items-center gap-2 text-sm font-medium text-[#047857] hover:text-[#064E3B] whitespace-nowrap"
             >
               About Stanmaxx Medglobal
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </AppLink>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -494,10 +495,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <div className="lg:col-span-7 divide-y divide-[#C6E2D5] border-t border-b border-[#C6E2D5]">
               {SPECIALTIES.map((specialty) => (
-                <button
+                <AppLink
                   key={specialty.id}
-                  type="button"
-                  onClick={() => onNavigate(specialty.id)}
+                  page={specialty.id}
+                  onNavigate={onNavigate}
                   className="w-full py-6 sm:py-7 px-3 -mx-3 rounded-lg text-left group flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-[#EFF7F3] transition-colors"
                 >
                   <div className="space-y-2 max-w-xl">
@@ -518,7 +519,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     Explore
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </span>
-                </button>
+                </AppLink>
               ))}
             </div>
           </div>
@@ -609,14 +610,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       ))}
                     </ul>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(dest.targetPage)}
+                  <AppLink
+                    page={dest.targetPage}
+                    onNavigate={onNavigate}
                     className="pt-2 self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#047857] hover:text-[#064E3B] group"
                   >
                     Explore {dest.name}
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </button>
+                  </AppLink>
                 </div>
               </article>
             ))}
@@ -780,14 +781,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('about')}
+              <AppLink
+                page="about"
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-2 pt-1 text-sm font-medium text-[#047857] hover:text-[#064E3B]"
               >
                 Read our mission &amp; values
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </AppLink>
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -821,14 +822,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Practical answers to help patients and families plan with clarity.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('faqs')}
+            <AppLink
+              page="faqs"
+              onNavigate={onNavigate}
               className="self-start sm:self-auto inline-flex items-center gap-1.5 text-sm font-medium text-[#047857] hover:text-[#064E3B] whitespace-nowrap"
             >
               View all {FAQS.length} FAQs
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </AppLink>
           </div>
           <FaqAccordion items={featuredFaqs} showControls={false} />
         </div>

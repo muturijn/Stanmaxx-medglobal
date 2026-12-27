@@ -24,6 +24,7 @@ import {
   TRUST_SIGNALS,
   WHY_KENYA,
   buildWhatsAppUrl,
+  type DestinationItem,
   type PageId,
   type SpecialtyItem,
 } from '../data/siteContent';
@@ -31,6 +32,7 @@ import { ResilientImage } from '../components/ResilientImage';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { SpecialtyIcon } from '../components/SpecialtyIcon';
+import { AppLink } from '../components/AppLink';
 
 interface PageProps {
   onNavigate: (page: PageId) => void;
@@ -50,14 +52,14 @@ function PageHeader({
   return (
     <section className="bg-gradient-to-br from-[#053D2E] via-[#065F46] to-[#0A7258] text-white border-b border-[#064E3B]">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-20 space-y-5">
-        <button
-          type="button"
-          onClick={() => onNavigate('home')}
+        <AppLink
+          page="home"
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 text-sm text-[#A7F3D0] hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
-        </button>
+        </AppLink>
         <p className="text-sm text-[#A7F3D0] font-medium">{kicker}</p>
         <h1 className="font-display text-[clamp(2.15rem,4vw,3.5rem)] leading-[1.1] font-medium text-white tracking-tight max-w-4xl">
           {title}
@@ -794,21 +796,21 @@ export function DestinationsPage({ onNavigate }: PageProps) {
                     ))}
                   </ul>
                   <div className="pt-2 flex flex-wrap gap-4">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(dest.targetPage)}
+                    <AppLink
+                      page={dest.targetPage}
+                      onNavigate={onNavigate}
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors"
                     >
                       Learn more about {dest.name}
                       <ArrowRight className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('contact')}
+                    </AppLink>
+                    <AppLink
+                      page="contact"
+                      onNavigate={onNavigate}
                       className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#047857] hover:underline"
                     >
                       Enquire now
-                    </button>
+                    </AppLink>
                   </div>
                 </div>
               </article>
@@ -820,6 +822,153 @@ export function DestinationsPage({ onNavigate }: PageProps) {
             verified for each facility before being represented on the website or confirmed to a
             patient.
           </p>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function DestinationDetailPage({
+  destination,
+  onNavigate,
+}: {
+  destination: DestinationItem;
+  onNavigate: (page: PageId) => void;
+}) {
+  const defaultDestOption = destination.name;
+  const whatsappMessage = `Hello Stanmaxx Medglobal, I would like to enquire about medical travel coordination for ${destination.name} and request a free medical opinion in 24–48 hrs.`;
+
+  return (
+    <div className="bg-[#EFF7F3]">
+      <PageHeader
+        kicker={`Destination · ${destination.subtitle}`}
+        title={`Medical Travel Coordination in ${destination.name}`}
+        description={destination.overview}
+        onNavigate={onNavigate}
+      />
+
+      <section className="py-12 bg-white border-b border-[#C6E2D5]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="aspect-[16/10] rounded-xl overflow-hidden bg-[#D7ECE2] border border-[#C6E2D5]">
+            <ResilientImage
+              src={destination.horizonImage}
+              alt={destination.horizonAlt}
+              fallbackLabel={destination.name}
+              loading="eager"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="aspect-[16/10] rounded-xl overflow-hidden bg-[#D7ECE2] border border-[#C6E2D5]">
+            <ResilientImage
+              src={destination.image}
+              alt={destination.imageAlt}
+              fallbackLabel={`${destination.name} Campus`}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-24 bg-[#EFF7F3] border-b border-[#C6E2D5]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-white border border-[#C6E2D5] rounded-xl p-7 space-y-4">
+              <h2 className="font-display text-2xl font-medium text-[#064E3B]">
+                Coordination highlights in {destination.name}
+              </h2>
+              <ul className="space-y-2.5 text-sm text-[#24473A]">
+                {destination.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="text-[#047857] font-semibold">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={buildWhatsAppUrl(whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors mt-2"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Enquire about {destination.name} on WhatsApp
+              </a>
+            </div>
+
+            <div className="bg-[#E2F1EA] border border-[#C6E2D5] rounded-xl p-7 space-y-3">
+              <h3 className="font-display text-xl font-medium text-[#064E3B]">
+                Travel &amp; planning notes
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#24473A]">
+                {destination.travelNotes.map((note) => (
+                  <li key={note} className="flex items-start gap-2.5">
+                    <span className="text-[#047857] font-semibold">—</span>
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="pt-3 border-t border-[#B5D6C7] text-xs text-[#4B6E60] leading-relaxed">
+                Hospital accreditation, clinical services, availability and partnership status are
+                verified individually for every enquiry.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="font-display text-xl font-medium text-[#064E3B]">
+                Explore other destinations
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {DESTINATIONS.filter((d) => d.id !== destination.id).map((other) => (
+                  <AppLink
+                    key={other.id}
+                    page={other.targetPage}
+                    onNavigate={onNavigate}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[#064E3B] bg-white border border-[#C6E2D5] hover:border-[#047857] rounded-md transition-colors"
+                  >
+                    {other.name}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </AppLink>
+                ))}
+                <AppLink
+                  page="destinations"
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[#047857] hover:underline"
+                >
+                  All destinations
+                </AppLink>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 space-y-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#064E3B]">
+              Request coordination for {destination.name}
+            </h2>
+            <EnquiryForm defaultDestination={defaultDestOption} onNavigate={onNavigate} />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 bg-white border-b border-[#C6E2D5]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 space-y-6">
+          <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#064E3B]">
+            Specialties you can enquire about in {destination.name}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {SPECIALTIES.map((spec) => (
+              <AppLink
+                key={spec.id}
+                page={spec.id}
+                onNavigate={onNavigate}
+                className="p-5 rounded-lg bg-[#EFF7F3] border border-[#C6E2D5] hover:border-[#047857] transition-colors flex items-center gap-3 text-[#064E3B] font-medium"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white border border-[#C6E2D5] text-[#047857] shrink-0">
+                  <SpecialtyIcon id={spec.id} className="w-4 h-4" />
+                </span>
+                <span>{spec.shortTitle}</span>
+              </AppLink>
+            ))}
+          </div>
         </div>
       </section>
     </div>

@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { CONTACT, buildWhatsAppUrl, type PageId } from '../data/siteContent';
+import { AppLink } from './AppLink';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -13,13 +14,13 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Brand column */}
           <div className="lg:col-span-4 space-y-5">
             <div>
-              <button
-                type="button"
-                onClick={() => onNavigate('home')}
-                className="font-display text-2xl font-medium text-white tracking-tight hover:text-[#6EE7B7] transition-colors"
+              <AppLink
+                page="home"
+                onNavigate={onNavigate}
+                className="font-display text-2xl font-medium text-white tracking-tight hover:text-[#6EE7B7] transition-colors inline-block"
               >
                 {CONTACT.companyName}
-              </button>
+              </AppLink>
               <p className="mt-2 text-sm text-[#A7F3D0] tracking-wide">
                 {CONTACT.tagline}
               </p>
@@ -62,44 +63,53 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Navigation columns */}
           <div className="lg:col-span-2 lg:col-start-6 space-y-4">
             <h3 className="font-sans text-xs font-semibold tracking-wider text-[#A7F3D0] uppercase">
-              Pathways
+              Destinations
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('treatment-abroad')}
+                <AppLink
+                  page="treatment-abroad"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   Treatment Abroad
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('treatment-in-kenya')}
+                <AppLink
+                  page="treatment-in-kenya"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
-                  Treatment in Kenya
-                </button>
+                  In Kenya
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('destinations')}
+                <AppLink
+                  page="destinations-kenya"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
-                  Destinations
-                </button>
+                  Kenya
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
+                <AppLink
+                  page="destinations-india"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
-                  About Us
-                </button>
+                  India
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  page="destinations-turkiye"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  Türkiye
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -110,40 +120,40 @@ export function Footer({ onNavigate }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('oncology')}
+                <AppLink
+                  page="oncology"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   Oncology &amp; Cancer Care
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('cardiology')}
+                <AppLink
+                  page="cardiology"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   Cardiology &amp; Heart Care
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('renal-care')}
+                <AppLink
+                  page="renal-care"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   Renal Care &amp; Kidney Services
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('ivf')}
+                <AppLink
+                  page="ivf"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   Fertility &amp; IVF
-                </button>
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -154,31 +164,40 @@ export function Footer({ onNavigate }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('faqs')}
+                <AppLink
+                  page="about"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  About Us
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  page="faqs"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   FAQs
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
+                <AppLink
+                  page="contact"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   Contact Us
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('disclaimers')}
+                <AppLink
+                  page="disclaimers"
+                  onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   Safety &amp; Disclaimers
-                </button>
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -191,17 +210,19 @@ export function Footer({ onNavigate }: FooterProps) {
             coordination services. We do not independently diagnose conditions, prescribe medication,
             or provide clinical treatment, and we are not an emergency medical service. All clinical
             decisions and final charges are determined by licensed healthcare providers.{' '}
-            <button
-              type="button"
-              onClick={() => onNavigate('disclaimers')}
+            <AppLink
+              page="disclaimers"
+              onNavigate={onNavigate}
               className="text-[#6EE7B7] underline underline-offset-2 hover:text-white transition-colors"
             >
               Read full disclaimers
-            </button>
+            </AppLink>
             .
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#A7F3D0]/85">
-            <span>© {new Date().getFullYear()} {CONTACT.companyName}. All rights reserved.</span>
+            <span suppressHydrationWarning>
+              © {new Date().getFullYear()} {CONTACT.companyName}. All rights reserved.
+            </span>
             <span>{CONTACT.location}</span>
           </div>
         </div>
