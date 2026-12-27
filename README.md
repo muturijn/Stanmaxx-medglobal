@@ -1,1 +1,1 @@
-https://stanmaxx-medglobal-ltd.ai.studio
+https://stanmaxx-medglobal-ltd.ai.studio/oncology
