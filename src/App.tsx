@@ -23,6 +23,15 @@ import {
   TreatmentAbroadPage,
   TreatmentInKenyaPage,
 } from './pages/SubPages';
+import { KidneyTransplantIndiaPage } from './pages/KidneyTransplantIndiaPage';
+import { CancerTreatmentIndiaPage } from './pages/CancerTreatmentIndiaPage';
+import { IvfTurkeyPage } from './pages/IvfTurkeyPage';
+import { SouthSudanKenyaPage } from './pages/SouthSudanKenyaPage';
+import { SomaliaKenyaPage } from './pages/SomaliaKenyaPage';
+import { HeartSurgeryIndiaPage } from './pages/HeartSurgeryIndiaPage';
+import { MedicalVisaIndiaPage } from './pages/MedicalVisaIndiaPage';
+import { KneeReplacementIndiaPage } from './pages/KneeReplacementIndiaPage';
+import { BoneMarrowTransplantIndiaPage } from './pages/BoneMarrowTransplantIndiaPage';
 
 interface AppProps {
   initialPage?: PageId;
@@ -43,15 +52,29 @@ function resolveInitialPage(initialPage?: PageId): PageId {
   return 'home';
 }
 
+const TREATMENT_GUIDE_PAGES: ReadonlySet<PageId> = new Set<PageId>([
+  'oncology',
+  'cardiology',
+  'renal-care',
+  'ivf',
+  'kidney-transplant-india',
+  'cancer-treatment-india',
+  'ivf-turkey',
+  'south-sudan-kenya',
+  'somalia-kenya',
+  'heart-surgery-india',
+  'medical-visa-india',
+  'knee-replacement-india',
+  'bone-marrow-transplant-india',
+]);
+
 function updateSeoTags(page: PageId) {
   const meta = SEO_META[page];
   document.title = meta.title;
 
-  const origin =
-    typeof window !== 'undefined' && window.location.origin
-      ? window.location.origin
-      : DEFAULT_SITE_URL;
-  const canonicalUrl = `${origin}${PAGE_PATHS[page]}`;
+  const canonicalUrl = `${DEFAULT_SITE_URL}${PAGE_PATHS[page]}`;
+  const ogImageUrl = `${DEFAULT_SITE_URL}/og-image.jpg`;
+  const ogType = TREATMENT_GUIDE_PAGES.has(page) ? 'article' : 'website';
 
   const setMeta = (selector: string, attr: string, content: string) => {
     const el = document.querySelector(selector);
@@ -61,11 +84,14 @@ function updateSeoTags(page: PageId) {
   };
 
   setMeta('meta[name="description"]', 'content', meta.description);
+  setMeta('meta[property="og:type"]', 'content', ogType);
   setMeta('meta[property="og:title"]', 'content', meta.title);
   setMeta('meta[property="og:description"]', 'content', meta.description);
   setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+  setMeta('meta[property="og:image"]', 'content', ogImageUrl);
   setMeta('meta[name="twitter:title"]', 'content', meta.title);
   setMeta('meta[name="twitter:description"]', 'content', meta.description);
+  setMeta('meta[name="twitter:image"]', 'content', ogImageUrl);
   setMeta('link[rel="canonical"]', 'href', canonicalUrl);
 }
 
@@ -106,6 +132,33 @@ export default function App({ initialPage }: AppProps) {
     if (currentPage === 'faqs') return <FaqsPage onNavigate={navigate} />;
     if (currentPage === 'contact') return <ContactPage onNavigate={navigate} />;
     if (currentPage === 'disclaimers') return <DisclaimersPage onNavigate={navigate} />;
+    if (currentPage === 'kidney-transplant-india') {
+      return <KidneyTransplantIndiaPage onNavigate={navigate} />;
+    }
+    if (currentPage === 'cancer-treatment-india') {
+      return <CancerTreatmentIndiaPage onNavigate={navigate} />;
+    }
+    if (currentPage === 'ivf-turkey') {
+      return <IvfTurkeyPage onNavigate={navigate} />;
+    }
+    if (currentPage === 'south-sudan-kenya') {
+      return <SouthSudanKenyaPage onNavigate={navigate} />;
+    }
+    if (currentPage === 'somalia-kenya') {
+      return <SomaliaKenyaPage onNavigate={navigate} />;
+    }
+    if (currentPage === 'heart-surgery-india') {
+      return <HeartSurgeryIndiaPage onNavigate={navigate} />;
+    }
+    if (currentPage === 'medical-visa-india') {
+      return <MedicalVisaIndiaPage onNavigate={navigate} />;
+    }
+    if (currentPage === 'knee-replacement-india') {
+      return <KneeReplacementIndiaPage onNavigate={navigate} />;
+    }
+    if (currentPage === 'bone-marrow-transplant-india') {
+      return <BoneMarrowTransplantIndiaPage onNavigate={navigate} />;
+    }
 
     if (currentPage === 'destinations-kenya') {
       const dest = DESTINATIONS.find((d) => d.id === 'kenya')!;
@@ -129,7 +182,7 @@ export default function App({ initialPage }: AppProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#EFF7F3] text-[#0B291E]">
+    <div className="min-h-screen flex flex-col bg-[#EFF7F3] text-[#0B291E] overflow-x-clip">
       <Header currentPage={currentPage} onNavigate={navigate} />
       <main className="flex-1">{renderPage()}</main>
       <Footer onNavigate={navigate} />

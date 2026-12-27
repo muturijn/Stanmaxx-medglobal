@@ -18,7 +18,6 @@ const CATEGORIES: FaqCategory[] = [
 export function FaqAccordion({ items = FAQS, showControls = true }: FaqAccordionProps) {
   const [selectedCategory, setSelectedCategory] = useState<FaqCategory>('All');
   const [query, setQuery] = useState('');
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const filtered = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
@@ -50,11 +49,8 @@ export function FaqAccordion({ items = FAQS, showControls = true }: FaqAccordion
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => {
-                    setSelectedCategory(category);
-                    setOpenIndex(0);
-                  }}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap shrink-0 transition-colors ${
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-md whitespace-nowrap shrink-0 transition-colors ${
                     active
                       ? 'bg-[#047857] text-white shadow-xs'
                       : 'text-[#24473A] hover:text-[#064E3B] hover:bg-white/60'
@@ -74,10 +70,7 @@ export function FaqAccordion({ items = FAQS, showControls = true }: FaqAccordion
             <input
               type="search"
               value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setOpenIndex(0);
-              }}
+              onChange={(e) => setQuery(e.target.value)}
               placeholder="Search questions..."
               aria-label="Search frequently asked questions"
               className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#B5D6C7] rounded-md text-[#0B291E] placeholder:text-[#5B7E70] focus:outline-none focus:border-[#047857] focus:ring-1 focus:ring-[#047857]"
@@ -107,42 +100,31 @@ export function FaqAccordion({ items = FAQS, showControls = true }: FaqAccordion
         </div>
       ) : (
         <div className="divide-y divide-[#C6E2D5] border-t border-b border-[#C6E2D5]">
-          {filtered.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={item.question}
-                className={`transition-colors duration-200 ${isOpen ? 'bg-white/80 px-4 -mx-4 rounded-md' : ''}`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full py-5 flex items-start justify-between gap-6 text-left group"
-                >
-                  <div className="space-y-1">
-                    <span className="block text-xs text-[#047857] font-medium">
-                      {item.category}
-                    </span>
-                    <span className="block text-base sm:text-lg font-medium text-[#0B291E] group-hover:text-[#047857] transition-colors">
-                      {item.question}
-                    </span>
-                  </div>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={`w-5 h-5 text-[#4B6E60] shrink-0 mt-1 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#047857]' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="pb-6 pr-10 text-sm sm:text-base leading-relaxed text-[#24473A] max-w-3xl animate-fade-slide">
-                    {item.answer}
-                  </div>
-                )}
+          {filtered.map((item, idx) => (
+            <details
+              key={item.question}
+              open={idx === 0}
+              className="group transition-colors duration-200 open:bg-white/80 open:px-4 open:-mx-4 open:rounded-md"
+            >
+              <summary className="cursor-pointer list-none w-full py-5 flex items-start justify-between gap-6 text-left">
+                <div className="space-y-1">
+                  <span className="block text-xs text-[#047857] font-medium">
+                    {item.category}
+                  </span>
+                  <span className="block text-base sm:text-lg font-medium text-[#0B291E] group-hover:text-[#047857] transition-colors">
+                    {item.question}
+                  </span>
+                </div>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="w-5 h-5 text-[#4B6E60] shrink-0 mt-1 transition-transform duration-200 group-open:rotate-180 group-open:text-[#047857]"
+                />
+              </summary>
+              <div className="pb-6 pr-4 sm:pr-10 text-sm sm:text-base leading-relaxed text-[#24473A] max-w-3xl">
+                {item.answer}
               </div>
-            );
-          })}
+            </details>
+          ))}
         </div>
       )}
     </div>

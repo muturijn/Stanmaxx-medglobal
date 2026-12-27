@@ -26,7 +26,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#F5FBF8]/95 backdrop-blur-md border-b border-[#C6E2D5]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Single-line brand wordmark only */}
         <AppLink
           page="home"
@@ -44,11 +44,20 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           {NAV_ITEMS.map((item) => {
             const isActive =
               currentPage === item.id ||
+              (item.id === 'treatment-in-kenya' &&
+                (currentPage === 'south-sudan-kenya' || currentPage === 'somalia-kenya')) ||
               (item.id === 'treatment-abroad' &&
                 (currentPage === 'oncology' ||
                   currentPage === 'cardiology' ||
                   currentPage === 'renal-care' ||
-                  currentPage === 'ivf')) ||
+                  currentPage === 'ivf' ||
+                  currentPage === 'kidney-transplant-india' ||
+                  currentPage === 'cancer-treatment-india' ||
+                  currentPage === 'ivf-turkey' ||
+                  currentPage === 'heart-surgery-india' ||
+                  currentPage === 'medical-visa-india' ||
+                  currentPage === 'knee-replacement-india' ||
+                  currentPage === 'bone-marrow-transplant-india')) ||
               (item.id === 'destinations' &&
                 (currentPage === 'destinations-kenya' ||
                   currentPage === 'destinations-india' ||

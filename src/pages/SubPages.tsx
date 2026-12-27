@@ -68,7 +68,7 @@ function PageHeader({
           {description}
         </p>
         <div className="pt-3 border-t border-white/15 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#D1FAE5]">
-          <span className="font-semibold text-white">Free medical opinion in 24–48 hrs</span>
+          <span className="font-semibold text-white">Free Medical Opinion in 24–48 hours</span>
           <span aria-hidden="true" className="text-[#6EE7B7]/60">·</span>
           <span>Confidential report handling</span>
           <span aria-hidden="true" className="text-[#6EE7B7]/60">·</span>
@@ -112,6 +112,11 @@ const SPECIALTY_PHOTOS: Record<SpecialtyItem['id'], { src: string; alt: string; 
     src: IMAGES.hospitalitySuite,
     alt: 'Calm sunlit serviced apartment living room with sage linen sofa for visiting couples',
     label: 'Restful Travel & Stay Coordination',
+  },
+  'bone-marrow-transplant-india': {
+    src: IMAGES.indiaCourtyard,
+    alt: 'Calm modern hospital courtyard in India suited for extended transplant stays',
+    label: 'Transplant Centres in India',
   },
 };
 
@@ -289,14 +294,14 @@ export function AboutPage({ onNavigate }: PageProps) {
               Reach us in Westlands, Nairobi by WhatsApp, phone or email.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('contact')}
+          <AppLink
+            page="contact"
+            onNavigate={onNavigate}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-[#053D2E] bg-white hover:bg-[#ECFDF5] rounded-md transition-colors whitespace-nowrap"
           >
             Start an Enquiry
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </AppLink>
         </div>
       </section>
     </div>
@@ -427,19 +432,19 @@ export function TreatmentAbroadPage({ onNavigate }: PageProps) {
                   href={buildWhatsAppUrl(matcherMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors text-center"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  Request Opinion on WhatsApp
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>Free Medical Opinion in 24–48 hours</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(selectedSpecialtyObj.id)}
+                <AppLink
+                  page={selectedSpecialtyObj.id}
+                  onNavigate={onNavigate}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-[#064E3B] bg-white border border-[#C6E2D5] hover:border-[#047857] rounded-md transition-colors whitespace-nowrap"
                 >
                   Open checklist
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </AppLink>
               </div>
             </div>
           </div>
@@ -459,35 +464,40 @@ export function TreatmentAbroadPage({ onNavigate }: PageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SPECIALTIES.map((spec) => (
-              <article
-                key={spec.id}
-                className="bg-white border border-[#C6E2D5] rounded-xl p-8 flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#047857]"
-              >
-                <div className="space-y-3">
-                  <span className="text-xs font-medium text-[#047857] tabular-nums">
-                    {spec.index}.
-                  </span>
-                  <h3 className="font-display text-2xl font-medium text-[#064E3B] flex items-center gap-3">
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#E2F1EA] text-[#047857] shrink-0">
-                      <SpecialtyIcon id={spec.id} className="w-5 h-5" />
-                    </span>
-                    <span>{spec.title}</span>
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#24473A] leading-relaxed">
-                    {spec.summary}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(spec.id)}
-                  className="self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#047857] hover:text-[#064E3B] group"
+            {SPECIALTIES.map((spec, idx) => {
+              const isFullRow = SPECIALTIES.length % 2 === 1 && idx === SPECIALTIES.length - 1;
+              return (
+                <article
+                  key={spec.id}
+                  className={`bg-white border border-[#C6E2D5] rounded-xl p-8 flex flex-col justify-between gap-6 transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#047857] ${
+                    isFullRow ? 'md:col-span-2' : ''
+                  }`}
                 >
-                  View {spec.shortTitle} coordination details
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </button>
-              </article>
-            ))}
+                  <div className="space-y-3">
+                    <span className="text-xs font-medium text-[#047857] tabular-nums">
+                      {spec.index}.
+                    </span>
+                    <h3 className="font-display text-2xl font-medium text-[#064E3B] flex items-center gap-3">
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#E2F1EA] text-[#047857] shrink-0">
+                        <SpecialtyIcon id={spec.id} className="w-5 h-5" />
+                      </span>
+                      <span>{spec.title}</span>
+                    </h3>
+                    <p className="text-sm sm:text-base text-[#24473A] leading-relaxed">
+                      {spec.summary}
+                    </p>
+                  </div>
+                  <AppLink
+                    page={spec.id}
+                    onNavigate={onNavigate}
+                    className="self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#047857] hover:text-[#064E3B] group"
+                  >
+                    View {spec.shortTitle} coordination details
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </AppLink>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -511,13 +521,13 @@ export function TreatmentAbroadPage({ onNavigate }: PageProps) {
               />
             </div>
             <div>
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
+              <AppLink
+                page="contact"
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors"
               >
                 Discuss Your Preferred Destination
-              </button>
+              </AppLink>
             </div>
           </div>
           <div className="lg:col-span-7 divide-y divide-[#C6E2D5] border-t border-b border-[#C6E2D5]">
@@ -602,11 +612,35 @@ export function TreatmentInKenyaPage({ onNavigate }: PageProps) {
                   href={buildWhatsAppUrl(countryMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-md transition-colors text-center"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  WhatsApp from {selectedCountry}
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp from {selectedCountry}</span>
                 </a>
+                {selectedCountry === 'South Sudan' && (
+                  <div className="pt-3 border-t border-[#D7ECE2]">
+                    <AppLink
+                      page="south-sudan-kenya"
+                      onNavigate={onNavigate}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#047857] hover:text-[#064E3B]"
+                    >
+                      <span>Read the full South Sudan to Nairobi patient guide</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </AppLink>
+                  </div>
+                )}
+                {selectedCountry === 'Somalia' && (
+                  <div className="pt-3 border-t border-[#D7ECE2]">
+                    <AppLink
+                      page="somalia-kenya"
+                      onNavigate={onNavigate}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#047857] hover:text-[#064E3B]"
+                    >
+                      <span>Read the full Somalia to Nairobi patient guide</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </AppLink>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -913,6 +947,135 @@ export function DestinationDetailPage({
               </p>
             </div>
 
+            {destination.id === 'kenya' && (
+              <div className="bg-[#053D2E] text-white rounded-xl p-7 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#A7F3D0]">
+                  Regional Patient Guide
+                </p>
+                <h3 className="font-display text-xl font-medium text-white">
+                  Treatment in Kenya for South Sudan Patients
+                </h3>
+                <p className="text-sm text-[#D1FAE5]/90 leading-relaxed">
+                  Review indicative Nairobi costs, 5 steps before travel, Kenya eTA documents, JKIA
+                  pickup guidance, and FAQs.
+                </p>
+                <AppLink
+                  page="south-sudan-kenya"
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#6EE7B7] hover:text-white transition-colors pt-1"
+                >
+                  Open the South Sudan guide
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </AppLink>
+                <div className="pt-3 border-t border-white/15">
+                  <AppLink
+                    page="somalia-kenya"
+                    onNavigate={onNavigate}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#A7F3D0] hover:text-white transition-colors"
+                  >
+                    Treatment in Kenya for Somalia Patients
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </AppLink>
+                </div>
+              </div>
+            )}
+
+            {destination.id === 'india' && (
+              <div className="bg-[#053D2E] text-white rounded-xl p-7 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#A7F3D0]">
+                  2026 Kenya Patient Guide
+                </p>
+                <h3 className="font-display text-xl font-medium text-white">
+                  Kidney Transplant in India: Cost, Hospitals &amp; Process
+                </h3>
+                <p className="text-sm text-[#D1FAE5]/90 leading-relaxed">
+                  Review indicative 2026 cost ranges, living donor requirements, visa documents, and
+                  our 5-step process prepared specifically for Kenyan families.
+                </p>
+                <AppLink
+                  page="kidney-transplant-india"
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#6EE7B7] hover:text-white transition-colors pt-1"
+                >
+                  Read the full cost &amp; process guide
+                  <ArrowRight className="w-4 h-4" />
+                </AppLink>
+                <div className="pt-3 border-t border-white/15">
+                  <AppLink
+                    page="cancer-treatment-india"
+                    onNavigate={onNavigate}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#A7F3D0] hover:text-white transition-colors"
+                  >
+                    Cancer Treatment in India: Cost &amp; Second Opinion
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </AppLink>
+                </div>
+                <div className="pt-3 border-t border-white/15">
+                  <AppLink
+                    page="heart-surgery-india"
+                    onNavigate={onNavigate}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#A7F3D0] hover:text-white transition-colors"
+                  >
+                    Heart Surgery in India: Cost &amp; Process
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </AppLink>
+                </div>
+                <div className="pt-3 border-t border-white/15">
+                  <AppLink
+                    page="medical-visa-india"
+                    onNavigate={onNavigate}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#A7F3D0] hover:text-white transition-colors"
+                  >
+                    India Medical Visa Guide for Kenyans
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </AppLink>
+                </div>
+                <div className="pt-3 border-t border-white/15">
+                  <AppLink
+                    page="knee-replacement-india"
+                    onNavigate={onNavigate}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#A7F3D0] hover:text-white transition-colors"
+                  >
+                    Knee Replacement in India: Cost &amp; Recovery
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </AppLink>
+                </div>
+                <div className="pt-3 border-t border-white/15">
+                  <AppLink
+                    page="bone-marrow-transplant-india"
+                    onNavigate={onNavigate}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#A7F3D0] hover:text-white transition-colors"
+                  >
+                    Bone Marrow Transplant in India: Cost &amp; Process
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </AppLink>
+                </div>
+              </div>
+            )}
+
+            {destination.id === 'turkiye' && (
+              <div className="bg-[#053D2E] text-white rounded-xl p-7 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#A7F3D0]">
+                  2026 Kenya Couples Guide
+                </p>
+                <h3 className="font-display text-xl font-medium text-white">
+                  IVF in Turkey: Cost &amp; Process for Kenyan Couples
+                </h3>
+                <p className="text-sm text-[#D1FAE5]/90 leading-relaxed">
+                  Review indicative 2026 cost ranges, stay duration, legal rules on donor pathways,
+                  process timeline, and private FAQs.
+                </p>
+                <AppLink
+                  page="ivf-turkey"
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#6EE7B7] hover:text-white transition-colors pt-1"
+                >
+                  Open the IVF in Turkey guide
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </AppLink>
+              </div>
+            )}
+
             <div className="space-y-3">
               <h3 className="font-display text-xl font-medium text-[#064E3B]">
                 Explore other destinations
@@ -1040,6 +1203,132 @@ export function SpecialtyDetailPage({
               <p className="pt-3 border-t border-[#D7ECE2] text-xs leading-relaxed text-[#4B6E60]">
                 {specialty.note}
               </p>
+            </div>
+
+            {specialty.id === 'oncology' && (
+              <div className="bg-[#053D2E] text-white rounded-xl p-6 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#A7F3D0]">
+                  Kenya to India Guide
+                </p>
+                <h3 className="font-display text-xl font-medium text-white">
+                  Cancer Treatment in India: Cost &amp; Second Opinion
+                </h3>
+                <p className="text-sm text-[#D1FAE5]/90 leading-relaxed">
+                  Review indicative cost ranges, treatment options, required documents, 5-step
+                  coordination, and FAQs for Kenyan families.
+                </p>
+                <AppLink
+                  page="cancer-treatment-india"
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#6EE7B7] hover:text-white transition-colors pt-1"
+                >
+                  Open the cancer treatment guide
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </AppLink>
+              </div>
+            )}
+
+            {specialty.id === 'cardiology' && (
+              <div className="bg-[#053D2E] text-white rounded-xl p-6 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#A7F3D0]">
+                  2026 Cardiac Guide
+                </p>
+                <h3 className="font-display text-xl font-medium text-white">
+                  Heart Surgery in India: Cost &amp; Process
+                </h3>
+                <p className="text-sm text-[#D1FAE5]/90 leading-relaxed">
+                  Review indicative bypass, valve, and stent costs, hospital stay timing, required
+                  heart reports, and emergency safety guidance for Kenyans.
+                </p>
+                <AppLink
+                  page="heart-surgery-india"
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#6EE7B7] hover:text-white transition-colors pt-1"
+                >
+                  Open the heart surgery guide
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </AppLink>
+              </div>
+            )}
+
+            {specialty.id === 'renal-care' && (
+              <div className="bg-[#053D2E] text-white rounded-xl p-6 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#A7F3D0]">
+                  Featured 2026 Guide
+                </p>
+                <h3 className="font-display text-xl font-medium text-white">
+                  Kidney Transplant in India Cost for Kenyans
+                </h3>
+                <p className="text-sm text-[#D1FAE5]/90 leading-relaxed">
+                  Planning a transplant abroad? Read our detailed guide covering indicative costs,
+                  5-step coordination, donor rules, required documents, and FAQs.
+                </p>
+                <AppLink
+                  page="kidney-transplant-india"
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#6EE7B7] hover:text-white transition-colors pt-1"
+                >
+                  Open the kidney transplant guide
+                  <ArrowRight className="w-4 h-4" />
+                </AppLink>
+              </div>
+            )}
+
+            {specialty.id === 'ivf' && (
+              <div className="bg-[#053D2E] text-white rounded-xl p-6 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#A7F3D0]">
+                  2026 Couples Guide
+                </p>
+                <h3 className="font-display text-xl font-medium text-white">
+                  IVF in Turkey: Cost &amp; Process for Kenyan Couples
+                </h3>
+                <p className="text-sm text-[#D1FAE5]/90 leading-relaxed">
+                  Explore indicative cost ranges, cycle timeline, required documents, transparency
+                  details, and Turkey’s legal rules before travelling.
+                </p>
+                <AppLink
+                  page="ivf-turkey"
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#6EE7B7] hover:text-white transition-colors pt-1"
+                >
+                  Open the IVF in Turkey guide
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </AppLink>
+              </div>
+            )}
+
+            <div className="bg-white border border-[#C6E2D5] rounded-xl p-6 space-y-4">
+              <h3 className="font-display text-xl font-medium text-[#064E3B]">
+                Consultation &amp; report review fees
+              </h3>
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-[#C6E2D5] text-[#064E3B]">
+                    <th className="py-2.5 pr-4 font-semibold">Service</th>
+                    <th className="py-2.5 pl-4 font-semibold whitespace-nowrap text-right">
+                      Cost
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#D7ECE2]">
+                  <tr>
+                    <td className="py-3 pr-4 text-[#0B291E] align-top">
+                      Initial report review through Stanmaxx MedGlobal
+                    </td>
+                    <td className="py-3 pl-4 font-bold text-[#047857] whitespace-nowrap text-right align-top">
+                      Free
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 text-[#0B291E] align-top">
+                      Formal video consultation with specialist, if requested
+                    </td>
+                    <td className="py-3 pl-4 font-semibold text-[#047857] tabular-nums whitespace-nowrap text-right align-top">
+                      USD 50 - 150
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
             {/* Interactive Document Readiness Checklist */}

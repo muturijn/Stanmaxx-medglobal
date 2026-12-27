@@ -9,7 +9,7 @@ interface FooterProps {
 export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="bg-[#053D2E] text-[#D1FAE5]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-24 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-24">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           {/* Brand column */}
           <div className="lg:col-span-4 space-y-5">
@@ -86,6 +86,24 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <AppLink
+                  page="south-sudan-kenya"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  South Sudan Patients
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  page="somalia-kenya"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  Somalia Patients
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
                   page="destinations-kenya"
                   onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
@@ -130,11 +148,29 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <AppLink
+                  page="cancer-treatment-india"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  Cancer Treatment in India (Cost Guide)
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
                   page="cardiology"
                   onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   Cardiology &amp; Heart Care
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  page="heart-surgery-india"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  Heart Surgery in India (Cost Guide)
                 </AppLink>
               </li>
               <li>
@@ -148,11 +184,47 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <AppLink
+                  page="kidney-transplant-india"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  Kidney Transplant in India (Cost Guide)
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
                   page="ivf"
                   onNavigate={onNavigate}
                   className="hover:text-white transition-colors"
                 >
                   Fertility &amp; IVF
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  page="ivf-turkey"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  IVF in Turkey (Cost Guide)
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  page="knee-replacement-india"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  Knee Replacement in India (Cost Guide)
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  page="bone-marrow-transplant-india"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  Bone Marrow Transplant in India (Cost Guide)
                 </AppLink>
               </li>
             </ul>
@@ -170,6 +242,15 @@ export function Footer({ onNavigate }: FooterProps) {
                   className="hover:text-white transition-colors"
                 >
                   About Us
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  page="medical-visa-india"
+                  onNavigate={onNavigate}
+                  className="hover:text-white transition-colors"
+                >
+                  India Medical Visa Guide
                 </AppLink>
               </li>
               <li>

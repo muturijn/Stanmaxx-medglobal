@@ -11,12 +11,22 @@ export type PageId =
   | 'cardiology'
   | 'renal-care'
   | 'ivf'
+  | 'kidney-transplant-india'
+  | 'cancer-treatment-india'
+  | 'ivf-turkey'
+  | 'south-sudan-kenya'
+  | 'somalia-kenya'
+  | 'heart-surgery-india'
+  | 'medical-visa-india'
+  | 'knee-replacement-india'
+  | 'bone-marrow-transplant-india'
   | 'faqs'
   | 'contact'
   | 'disclaimers';
 
-export const DEFAULT_SITE_URL =
-  'https://ais-pre-nyeicrq6m7bfhvrsni4pt3-86732753669.europe-west1.run.app';
+export const DEFAULT_SITE_URL = 'https://stanmaxxmedglobal.com';
+export const OG_IMAGE_URL = `${DEFAULT_SITE_URL}/og-image.jpg`;
+export const LOGO_URL = `${DEFAULT_SITE_URL}/logo.png`;
 
 export const PAGE_PATHS: Record<PageId, string> = {
   home: '/',
@@ -31,6 +41,15 @@ export const PAGE_PATHS: Record<PageId, string> = {
   cardiology: '/cardiology',
   'renal-care': '/renal-care',
   ivf: '/ivf',
+  'kidney-transplant-india': '/kidney-transplant-india-cost-kenya',
+  'cancer-treatment-india': '/cancer-treatment-india-from-kenya',
+  'ivf-turkey': '/ivf-turkey-cost-kenya',
+  'south-sudan-kenya': '/treatment-in-kenya-for-south-sudan-patients',
+  'somalia-kenya': '/treatment-in-kenya-for-somalia-patients',
+  'heart-surgery-india': '/heart-surgery-india-cost-kenya',
+  'medical-visa-india': '/medical-visa-india-from-kenya',
+  'knee-replacement-india': '/knee-replacement-india-cost-kenya',
+  'bone-marrow-transplant-india': '/bone-marrow-transplant-india-cost-kenya',
   faqs: '/faqs',
   contact: '/contact',
   disclaimers: '/disclaimers',
@@ -61,18 +80,18 @@ export const CONTACT = {
 };
 
 export const IMAGES = {
-  heroCoordination: '/src/assets/images/hero_care_coordination_1798338526872.jpg',
-  destinationKenya: '/src/assets/images/destination_kenya_1798338527348.jpg',
-  destinationIndia: '/src/assets/images/destination_india_1798338526143.jpg',
-  destinationTurkiye: '/src/assets/images/destination_turkiye_1798338527565.jpg',
-  specialtyConsultation: '/src/assets/images/specialty_care_consultation_1798338528112.jpg',
-  medicalTravel: '/src/assets/images/medical_travel_journey_1798338528452.jpg',
-  westlandsOffice: '/src/assets/images/westlands_nairobi_office_1798340398174.jpg',
-  kenyaCorridor: '/src/assets/images/kenya_regional_corridor_1798340398352.jpg',
-  hospitalitySuite: '/src/assets/images/recovery_hospitality_suite_1798340398443.jpg',
-  travelDocuments: '/src/assets/images/medical_travel_documents_1798340398301.jpg',
-  istanbulHorizon: '/src/assets/images/istanbul_bosphorus_horizon_1798340398980.jpg',
-  indiaCourtyard: '/src/assets/images/india_modern_courtyard_1798340400312.jpg',
+  heroCoordination: '/images/hero-care-coordination.jpg',
+  destinationKenya: '/images/destination-kenya.jpg',
+  destinationIndia: '/images/destination-india.jpg',
+  destinationTurkiye: '/images/destination-turkiye.jpg',
+  specialtyConsultation: '/images/specialty-care-consultation.jpg',
+  medicalTravel: '/images/medical-travel-journey.jpg',
+  westlandsOffice: '/images/westlands-nairobi-office.jpg',
+  kenyaCorridor: '/images/kenya-regional-corridor.jpg',
+  hospitalitySuite: '/images/recovery-hospitality-suite.jpg',
+  travelDocuments: '/images/medical-travel-documents.jpg',
+  istanbulHorizon: '/images/istanbul-bosphorus-horizon.jpg',
+  indiaCourtyard: '/images/india-modern-courtyard.jpg',
 };
 
 export interface TrustSignal {
@@ -120,7 +139,7 @@ export interface SeoMeta {
 
 export const SEO_META: Record<PageId, SeoMeta> = {
   home: {
-    title: 'Stanmaxx Medglobal | Medical Tourism Kenya & Treatment Abroad',
+    title: 'Stanmaxx MedGlobal | Medical Travel Support Kenya, India, Turkey',
     description:
       'Medical travel coordination from Kenya to India and Türkiye, plus international patient support in Nairobi. Free medical opinion in 24–48 hrs.',
   },
@@ -179,6 +198,51 @@ export const SEO_META: Record<PageId, SeoMeta> = {
     description:
       'Confidential fertility assessment and IVF consultation coordination across India, Türkiye, and Kenya with travel and stay support.',
   },
+  'kidney-transplant-india': {
+    title: 'Kidney Transplant in India Cost for Kenyans 2026 | Stanmaxx MedGlobal',
+    description:
+      'Kidney transplant in India cost, best hospitals, donor requirements and medical visa process for Kenyan patients. Get free medical opinion in 24-48 hours on WhatsApp.',
+  },
+  'cancer-treatment-india': {
+    title: 'Cancer Treatment in India from Kenya: Cost & Best Hospitals | Stanmaxx MedGlobal',
+    description:
+      'Cancer treatment in India for Kenyan patients: chemotherapy, radiotherapy and surgery cost estimates, process and medical visa. Get free second opinion in 24-48 hours on WhatsApp.',
+  },
+  'ivf-turkey': {
+    title: 'IVF in Turkey Cost for Kenyans 2026 | Process & Clinics | Stanmaxx MedGlobal',
+    description:
+      'IVF in Turkey cost for Kenyan couples, treatment process, stay duration and visa support. Get free fertility opinion in 24-48 hours on WhatsApp.',
+  },
+  'south-sudan-kenya': {
+    title: 'Medical Treatment in Nairobi for South Sudan Patients | Stanmaxx MedGlobal',
+    description:
+      'Treatment in Kenya for South Sudan patients: hospital appointment in Nairobi, cost estimate, airport pickup and accommodation support. Send reports on WhatsApp for free review.',
+  },
+  'somalia-kenya': {
+    title: 'Medical Treatment in Nairobi for Somalia Patients | Stanmaxx MedGlobal',
+    description:
+      'Treatment in Kenya for Somalia patients: Nairobi hospital appointment, cost estimate before travel, accommodation and caregiver support. Send reports on WhatsApp for free review.',
+  },
+  'heart-surgery-india': {
+    title: 'Heart Surgery in India Cost for Kenyans 2026 | Bypass & Valve | Stanmaxx MedGlobal',
+    description:
+      'Heart bypass and valve surgery in India cost for Kenyan patients, process, hospital stay and medical visa support. Send angiogram report on WhatsApp for free opinion.',
+  },
+  'medical-visa-india': {
+    title: 'India Medical Visa from Kenya 2026: Requirements & How to Apply | Stanmaxx MedGlobal',
+    description:
+      'How Kenyans apply for India e-Medical visa: hospital invitation letter, documents, fee, attendant visa and yellow fever certificate. We help coordinate hospital letter free.',
+  },
+  'knee-replacement-india': {
+    title: 'Knee Replacement in India Cost vs Kenya 2026 | Stanmaxx MedGlobal',
+    description:
+      'Knee replacement surgery in India cost for Kenyan patients, one knee and both knees, hospital stay, recovery and physiotherapy. Send X-ray on WhatsApp for free opinion.',
+  },
+  'bone-marrow-transplant-india': {
+    title: 'Bone Marrow Transplant in India Cost for Kenyans 2026 | Stanmaxx MedGlobal',
+    description:
+      'Bone marrow transplant in India cost for Kenyan patients, autologous and allogeneic transplant, donor matching, stay duration and process. Send reports on WhatsApp for free opinion.',
+  },
   faqs: {
     title: 'Frequently Asked Questions | Stanmaxx Medglobal',
     description:
@@ -195,6 +259,263 @@ export const SEO_META: Record<PageId, SeoMeta> = {
       'Read important details on coordination scope, clinical responsibility, hospital verification, and patient health data privacy standards.',
   },
 };
+
+export const KIDNEY_TRANSPLANT_FAQS = [
+  {
+    question: 'How much does a kidney transplant in India cost for Kenyan patients in 2026?',
+    answer:
+      'For a standard living-donor kidney transplant, preliminary hospital package estimates in India typically range between USD 13,000 and USD 19,000 (excluding flights, extended accommodation, and complex complications). ABO-incompatible cases, extra dialysis sessions, or longer ICU stays increase the estimate. Final quotations are always issued directly by the treating hospital after evaluating both patient and donor reports.',
+  },
+  {
+    question: 'How long do the patient and donor need to stay in India?',
+    answer:
+      'Most families should plan for approximately 4 to 6 weeks in India, covering pre-transplant evaluations, legal committee clearance, hospital admission, early recovery, and outpatient follow-up checks. Your treating nephrology team will confirm when it is safe to fly back to Kenya.',
+  },
+  {
+    question: 'Can a hospital in India provide a donor?',
+    answer:
+      'No. Under Indian law and international medical ethics, foreign patients must travel with their own eligible, willing living donor. Commercial organ donation and buying organs are strictly prohibited. All donor relationships and consents are independently verified before any procedure can be approved.',
+  },
+  {
+    question: 'Which relatives usually qualify as a kidney donor?',
+    answer:
+      'Under India’s Transplantation of Human Organs and Tissues Act, near relatives such as a spouse, parent, sibling, adult child, or grandparent are generally eligible subject to medical fitness and documentary proof of relationship. Non-near-relative donors face strict scrutiny by a hospital and government Authorization Committee, and approval is never guaranteed.',
+  },
+  {
+    question: 'How do Kenyan families apply for an Indian medical visa for a transplant?',
+    answer:
+      'Once a receiving hospital reviews your medical reports and accepts the case for evaluation, it issues a medical invitation letter naming the patient, donor, and any medical attendant. Families use that letter alongside passports, medical summaries, relationship proof, and visa forms to apply through the official Indian visa portal or High Commission in Nairobi. Visa decisions remain solely with immigration authorities.',
+  },
+  {
+    question: 'Do you help coordinate post-transplant follow-up once we return to Kenya?',
+    answer:
+      'Yes. We assist families in organizing discharge summaries, medication schedules, and communication channels for remote check-ins with the treating team as you transition ongoing monitoring back to your local nephrologist in Kenya.',
+  },
+];
+
+export const CANCER_TREATMENT_FAQS = [
+  {
+    question: 'Can we get a cost estimate before travelling from Kenya to India?',
+    answer:
+      'Yes. Once you share recent pathology, imaging, and treatment notes with your consent, specialists at partner hospitals in Delhi, Mumbai, Bangalore and Chennai provide an initial opinion and indicative cost estimate. Exact treatment costs cannot be fixed before in-person evaluation, because cancer stage, subtype, and previous treatment may change the recommended plan.',
+  },
+  {
+    question: 'How fast is the free second opinion on WhatsApp?',
+    answer:
+      'Preliminary medical opinions are typically coordinated within 24 to 48 hours after complete medical reports are received. If key documents such as a biopsy or scan summary are missing, our team will let you know what else is needed so the reviewing oncologist can give meaningful feedback.',
+  },
+  {
+    question: 'How do Kenyan patients apply for an Indian medical visa for cancer care?',
+    answer:
+      'After a receiving hospital reviews your reports and confirms an appointment plan, it issues a medical visa invitation letter naming the patient and accompanying caregiver. You submit this letter with valid passports, medical summaries, and required forms through the official Indian visa process in Nairobi. Visa approval decisions remain solely with immigration authorities.',
+  },
+  {
+    question: 'How long will our family need to stay in India?',
+    answer:
+      'The length of stay varies by treatment type. Evaluation and biopsy review may take one to two weeks, while surgery recovery or a full course of radiotherapy often requires four to six weeks. Some chemotherapy patients receive the first cycle in India and discuss continuing later cycles in Kenya under local oncology supervision.',
+  },
+  {
+    question: 'Do you guarantee treatment results or specific hospital placements?',
+    answer:
+      'No. Stanmaxx Medglobal coordinates communication, document review, travel planning, and appointments across partner hospitals in Delhi, Mumbai, Bangalore and Chennai. We do not provide medical advice, prescribe treatment, or promise outcomes. All clinical decisions, timelines, and final charges are determined directly by licensed treating specialists.',
+  },
+];
+
+export const IVF_TURKEY_FAQS = [
+  {
+    question: 'How does age affect IVF outcomes?',
+    answer:
+      'Age is one of the strongest biological factors influencing egg quantity and egg quality, which directly affects how a couple may respond to stimulation and embryo development. No clinic can guarantee pregnancy at any age. A fertility specialist will review hormone results, ultrasound findings, and previous history to explain realistic possibilities privately before you travel.',
+  },
+  {
+    question: 'Are donor eggs, donor sperm or surrogacy allowed in Turkey?',
+    answer:
+      'No. Under Turkish law, egg donation, sperm donation, embryo donation, and surrogacy are not permitted. IVF in Turkey is strictly limited to married couples using their own eggs and sperm. If a couple needs to explore donor or surrogacy pathways, please ask our team about legal options in other destinations rather than Turkey.',
+  },
+  {
+    question: 'Do I pay Stanmaxx MedGlobal extra for coordination?',
+    answer:
+      'No. Our support is free to patients, and you pay the clinic directly for your treatment. Initial report review through Stanmaxx MedGlobal is free. If you choose treatment with a clinic we coordinate with, the clinic may pay us a referral commission, which does not increase your clinic bill.',
+  },
+  {
+    question: 'Can we complete preliminary tests in Kenya before travelling to Turkey?',
+    answer:
+      'Yes. In many cases, couples can complete baseline hormone tests, semen analysis, and ultrasound scans locally in Kenya so specialists at fertility clinics in Istanbul and Ankara that we coordinate with can prepare a clearer plan and confirm timing before you book flights.',
+  },
+  {
+    question: 'How long do we need to stay and what about medical visa support?',
+    answer:
+      'Most couples plan to stay 15 to 20 days in Turkey for one complete IVF cycle, covering stimulation monitoring, egg collection, and embryo transfer. Once a clinic confirms your appointment dates, it can provide a supporting invitation letter for your visa application. Visa decisions remain solely with the relevant immigration authorities.',
+  },
+];
+
+export const SOUTH_SUDAN_KENYA_FAQS = [
+  {
+    question: 'Can I get cost before travelling?',
+    answer:
+      'Yes, for planned non-emergency care. Send your recent medical reports first so private hospitals and specialist clinics in Nairobi that we coordinate with can review your case and share an indicative cost estimate and likely deposit before you book flights.',
+  },
+  {
+    question: 'Can you pick us from JKIA airport?',
+    answer:
+      'Yes, we can help coordinate airport pickup from Jomo Kenyatta International Airport (JKIA) to your hotel or hospital. Availability and any transfer fee are confirmed in writing before you travel—airport pickup is not promised as free.',
+  },
+  {
+    question: 'Can a relative come with patient?',
+    answer:
+      'Yes. In most cases one caregiver or family member travels with the patient for comfort, translation support, and practical help. Both the patient and caregiver need valid passports and approved Kenya eTA before travelling.',
+  },
+  {
+    question: 'How long will we stay?',
+    answer:
+      'Your stay depends on the diagnosis and tests needed. A specialist consultation and scans may take 3 to 5 days, while surgery or ongoing treatment can require 1 to 3 weeks or longer. Your doctor will confirm follow-up timing before you book a return ticket.',
+  },
+  {
+    question: 'Do I pay Stanmaxx extra?',
+    answer:
+      'No for initial report review and appointment coordination. You pay the hospital directly for your treatment. If you choose treatment with a hospital we coordinate with, the hospital may pay us a referral commission, which does not increase your bill. Any optional service with a fee is shared in writing before you agree.',
+  },
+];
+
+export const SOMALIA_KENYA_FAQS = [
+  {
+    question: 'Can I get cost before travelling?',
+    answer:
+      'Yes, for planned non-emergency care. Send your medical reports first so private hospitals and specialist clinics in Nairobi that we coordinate with can review your case and share an indicative cost estimate and likely admission deposit before you book flights.',
+  },
+  {
+    question: 'What if eTA is delayed?',
+    answer:
+      'Do not buy non-refundable flight tickets before receiving approved Kenya eTA. If your eTA takes longer than expected, let us know immediately so we can request a new appointment date with the hospital rather than losing a booking.',
+  },
+  {
+    question: 'Can a relative travel with patient?',
+    answer:
+      'Yes. One family caregiver can usually accompany the patient for comfort and practical support. Both the patient and the caregiver must hold valid passports and approved Kenya eTA before travelling.',
+  },
+  {
+    question: 'Can family abroad pay hospital directly?',
+    answer:
+      'Relatives in the Somali diaspora often help support treatment costs. Before travel, ask the hospital directly about accepted payment methods such as bank transfer, card, or in-person payment, and always keep official hospital receipts.',
+  },
+  {
+    question: 'Do I pay Stanmaxx extra?',
+    answer:
+      'No for initial report review and appointment coordination. You pay the hospital directly for treatment. If you choose treatment with a hospital we coordinate with, the hospital may pay us a referral commission, which does not increase your hospital bill. Any optional service with a fee will be told to you in writing before you agree.',
+  },
+];
+
+export const HEART_SURGERY_INDIA_FAQS = [
+  {
+    question: 'Can I fly with heart condition?',
+    answer:
+      'Never assume you are fit to fly without medical clearance. Your local cardiologist in Kenya must assess your symptoms, blood pressure, recent ECG, and echocardiogram before travel. If you have active chest pain, severe breathlessness, fainting, or sudden weakness, seek the nearest emergency care immediately and do not wait for travel.',
+  },
+  {
+    question: 'How many stents will I need?',
+    answer:
+      'The exact number of stents cannot be confirmed from symptoms alone. A cardiologist decides after reviewing the angiogram images (and sometimes repeating imaging in person) based on how many vessels are narrowed and the length of each blockage. Extra stents increase the overall procedure cost.',
+  },
+  {
+    question: 'Bypass vs stent, who decides?',
+    answer:
+      'That medical decision belongs solely to the treating cardiologist and cardiac surgeon after carefully reviewing your angiogram, heart pumping function, diabetes status, and overall health. Both options are explained to your family so you can ask questions before agreeing to any procedure.',
+  },
+  {
+    question: 'How long before flying back?',
+    answer:
+      'After uncomplicated heart bypass surgery, patients commonly stay 7 to 10 days in hospital and remain in India for roughly 2 to 3 weeks in total for wound checks and follow-up. Your cardiac surgeon must complete a fit-to-fly check before clearing you to travel back to Kenya.',
+  },
+  {
+    question: 'Do I pay Stanmaxx extra?',
+    answer:
+      'No. Our support is free to patients, and you pay the hospital directly for treatment. Initial report review through Stanmaxx MedGlobal is free. If you choose treatment with a hospital we coordinate with, the hospital may pay us a referral commission, which does not increase your hospital bill.',
+  },
+];
+
+export const MEDICAL_VISA_INDIA_FAQS = [
+  {
+    question: 'Are Kenyans eligible for the India e-Medical visa online?',
+    answer:
+      'Yes. Kenya is eligible to apply online through the official portal at indianvisaonline.gov.in/evisa. Apply between 120 days and at least 4 days before arrival, and always check current rules and fees on the official portal before paying.',
+  },
+  {
+    question: 'How much is the India e-Medical visa fee?',
+    answer:
+      'The fee is about USD 80 per person plus card charges, for the patient and for each medical attendant. Fees can change, so confirm the exact amount on the official portal indianvisaonline.gov.in/evisa before making payment.',
+  },
+  {
+    question: 'How many attendants can travel with the patient?',
+    answer:
+      'Up to 2 medical attendants can apply linked to the patient’s medical visa. Each attendant needs their own passport, photo, and separate visa fee, plus proof of relationship if applying on paper at the High Commission in Nairobi.',
+  },
+  {
+    question: 'How long is the India medical visa valid, and can it be extended?',
+    answer:
+      'Always check the exact dates printed on your granted visa or ETA—do not rely on blog posts, because rules have changed recently. An e-Visa cannot be assumed extendable; ask your hospital or the FRRO in India if treatment will be long.',
+  },
+  {
+    question: 'Does Stanmaxx MedGlobal guarantee visa approval?',
+    answer:
+      'No. We help coordinate report review and the hospital invitation letter free to patients, but visa approval decisions are made solely by the Government of India. Always pay visa fees directly to the Government of India on the official portal.',
+  },
+];
+
+export const KNEE_REPLACEMENT_INDIA_FAQS = [
+  {
+    question: 'Can both knees be done together?',
+    answer:
+      'Sometimes, yes—if the orthopedic surgeon confirms it is safe after checking your heart health, diabetes control, blood tests, and overall fitness. For other patients, doing one knee at a time is safer. The decision always belongs to the treating team.',
+  },
+  {
+    question: 'How long before flying back?',
+    answer:
+      'Most patients stay in hospital for 4 to 6 days and remain in India for about 2 to 3 weeks in total for wound checks and early physiotherapy. Your surgeon will check your healing and confirm when it is safe to fly home.',
+  },
+  {
+    question: 'Will I need physiotherapy in Kenya?',
+    answer:
+      'Yes. Recovery does not finish at discharge. Patients usually begin walking with a walker or crutches in India and must continue guided physiotherapy after returning to Kenya. Every person heals at a different pace—no clinic can promise a fixed date for walking without support.',
+  },
+  {
+    question: 'What implant will be used?',
+    answer:
+      'The surgeon explains suitable implant options after reviewing your X-rays, age, bone quality, and activity level. We do not guarantee any specific implant brand. Always ask for the exact implant details and written package estimate before deciding.',
+  },
+  {
+    question: 'Do I pay Stanmaxx extra?',
+    answer:
+      'No. Our support is free to patients. You pay the hospital directly for treatment. Initial report review through Stanmaxx MedGlobal is free. If you choose treatment with a hospital we coordinate with, the hospital may pay us a referral commission, which does not increase your hospital bill.',
+  },
+];
+
+export const BONE_MARROW_TRANSPLANT_INDIA_FAQS = [
+  {
+    question: 'How long will we stay in India?',
+    answer:
+      'Often 6 to 10 weeks, depending on transplant type, donor matching, and recovery speed. A caregiver must stay nearby throughout.',
+  },
+  {
+    question: 'What if no matched donor?',
+    answer:
+      'The haematologist may discuss an unrelated registry search or a haploidentical half-matched family donor, depending on your diagnosis and medical fitness.',
+  },
+  {
+    question: 'Can sibling donate?',
+    answer:
+      'Full siblings are often tested first using HLA typing, because they have the highest chance of matching. Only a specialist confirms donor suitability.',
+  },
+  {
+    question: 'What is difference autologous vs allogeneic?',
+    answer:
+      'Autologous uses the patient’s own stored stem cells. Allogeneic uses stem cells collected from a matched sibling, family member, or unrelated donor.',
+  },
+  {
+    question: 'Do I pay Stanmaxx extra?',
+    answer:
+      'No. Our support is free to patients, and you pay the hospital directly. Any hospital referral commission does not increase your bill.',
+  },
+];
 
 export interface ServiceItem {
   index: string;
@@ -245,7 +566,7 @@ export const KEY_SERVICES: ServiceItem[] = [
 ];
 
 export interface SpecialtyItem {
-  id: 'oncology' | 'cardiology' | 'renal-care' | 'ivf';
+  id: 'oncology' | 'cardiology' | 'renal-care' | 'ivf' | 'bone-marrow-transplant-india';
   index: string;
   title: string;
   shortTitle: string;
@@ -323,6 +644,22 @@ export const SPECIALTIES: SpecialtyItem[] = [
       'Discrete, compassionate accommodation and transfer coordination for couples',
     ],
     note: 'All fertility treatment options, medical eligibility and likely outcomes must be discussed directly with the licensed reproductive specialist.',
+  },
+  {
+    id: 'bone-marrow-transplant-india',
+    index: '05',
+    title: 'Bone marrow transplant',
+    shortTitle: 'Bone Marrow Transplant',
+    summary:
+      'Coordination for autologous, allogeneic, and haploidentical transplant enquiries, HLA donor typing guidance, and haematologist second opinions for blood cancers and blood disorders.',
+    heroTitle: 'Bone Marrow Transplant in India: Cost and Process for Kenyan Patients',
+    details: [
+      'Free initial review of bone marrow, biopsy, blood tests, and previous treatment records',
+      'Guidance on HLA typing coordination for patients and potential family donors',
+      'Indicative cost estimates and visa invitation letters from transplant centres in Delhi, Mumbai, Bangalore and Chennai that we coordinate with',
+      'Extended stay accommodation guidance near the hospital for patient and caregiver',
+    ],
+    note: 'Not every blood condition requires a transplant. Final suitability, donor clearance, risks, and treatment plans are determined strictly by the treating haematologist.',
   },
 ];
 

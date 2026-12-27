@@ -1,4 +1,4 @@
-import { Baby, Droplets, HeartPulse, ShieldPlus } from 'lucide-react';
+import { Baby, Dna, Droplets, HeartPulse, ShieldPlus } from 'lucide-react';
 import type { SpecialtyItem } from '../data/siteContent';
 
 interface SpecialtyIconProps {
@@ -16,5 +16,7 @@ export function SpecialtyIcon({ id, className = 'w-5 h-5' }: SpecialtyIconProps)
       return <Droplets className={className} strokeWidth={1.75} aria-hidden="true" />;
     case 'ivf':
       return <Baby className={className} strokeWidth={1.75} aria-hidden="true" />;
+    case 'bone-marrow-transplant-india':
+      return <Dna className={className} strokeWidth={1.75} aria-hidden="true" />;
   }
 }

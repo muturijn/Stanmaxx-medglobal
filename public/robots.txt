@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ais-pre-nyeicrq6m7bfhvrsni4pt3-86732753669.europe-west1.run.app/sitemap.xml
+Sitemap: https://stanmaxxmedglobal.com/sitemap.xml

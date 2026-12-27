@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, CheckCircle2, Copy, Mail, MessageCircle } from 'lucide-react';
 import { CONTACT, buildWhatsAppUrl, type PageId } from '../data/siteContent';
+import { AppLink } from './AppLink';
 
 interface EnquiryFormProps {
   defaultDestination?: string;
@@ -336,13 +337,13 @@ export function EnquiryForm({
             applicable and separately confirmed by me, to share relevant information with a
             healthcare provider. I have reviewed the{' '}
             {onNavigate ? (
-              <button
-                type="button"
-                onClick={() => onNavigate('disclaimers')}
+              <AppLink
+                page="disclaimers"
+                onNavigate={onNavigate}
                 className="text-[#047857] underline underline-offset-2 hover:text-[#064E3B]"
               >
                 privacy and safety disclaimers
-              </button>
+              </AppLink>
             ) : (
               'privacy and safety disclaimers'
             )}

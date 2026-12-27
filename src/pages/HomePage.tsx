@@ -297,20 +297,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
               </div>
               <div className="lg:col-span-5 grid grid-cols-2 gap-3 text-sm">
-                {SPECIALTIES.map((spec) => (
-                  <AppLink
-                    key={spec.id}
-                    page={spec.id}
-                    onNavigate={onNavigate}
-                    className="block text-left p-4 rounded-lg bg-[#EFF7F3] hover:bg-[#DCEEE5] border border-[#C6E2D5] transition-all hover:-translate-y-0.5 space-y-2"
-                  >
-                    <div className="flex items-center justify-between text-[#047857]">
-                      <SpecialtyIcon id={spec.id} className="w-5 h-5" />
-                      <span className="text-xs tabular-nums">{spec.index}</span>
-                    </div>
-                    <span className="block font-medium text-[#064E3B]">{spec.shortTitle}</span>
-                  </AppLink>
-                ))}
+                {SPECIALTIES.map((spec, idx) => {
+                  const isFullRow = SPECIALTIES.length % 2 === 1 && idx === SPECIALTIES.length - 1;
+                  return (
+                    <AppLink
+                      key={spec.id}
+                      page={spec.id}
+                      onNavigate={onNavigate}
+                      className={`block text-left p-4 rounded-lg bg-[#EFF7F3] hover:bg-[#DCEEE5] border border-[#C6E2D5] transition-all hover:-translate-y-0.5 space-y-2 ${
+                        isFullRow ? 'col-span-2' : ''
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-[#047857]">
+                        <SpecialtyIcon id={spec.id} className="w-5 h-5" />
+                        <span className="text-xs tabular-nums">{spec.index}</span>
+                      </div>
+                      <span className="block font-medium text-[#064E3B]">{spec.shortTitle}</span>
+                    </AppLink>
+                  );
+                })}
               </div>
             </div>
           ) : (

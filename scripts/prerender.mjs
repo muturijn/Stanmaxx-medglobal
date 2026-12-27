@@ -28,7 +28,16 @@ function getPriority(page) {
   if (
     page === 'treatment-abroad' ||
     page === 'treatment-in-kenya' ||
-    page === 'destinations-india'
+    page === 'destinations-india' ||
+    page === 'kidney-transplant-india' ||
+    page === 'cancer-treatment-india' ||
+    page === 'ivf-turkey' ||
+    page === 'south-sudan-kenya' ||
+    page === 'somalia-kenya' ||
+    page === 'heart-surgery-india' ||
+    page === 'medical-visa-india' ||
+    page === 'knee-replacement-india' ||
+    page === 'bone-marrow-transplant-india'
   ) {
     return '0.9';
   }
@@ -42,7 +51,16 @@ function getChangeFreq(page) {
     page === 'home' ||
     page === 'treatment-abroad' ||
     page === 'treatment-in-kenya' ||
-    page === 'destinations'
+    page === 'destinations' ||
+    page === 'kidney-transplant-india' ||
+    page === 'cancer-treatment-india' ||
+    page === 'ivf-turkey' ||
+    page === 'south-sudan-kenya' ||
+    page === 'somalia-kenya' ||
+    page === 'heart-surgery-india' ||
+    page === 'medical-visa-india' ||
+    page === 'knee-replacement-india' ||
+    page === 'bone-marrow-transplant-india'
   ) {
     return 'weekly';
   }
@@ -50,11 +68,13 @@ function getChangeFreq(page) {
   return 'monthly';
 }
 
-function injectPageHtml(template, { html, title, description, canonical, jsonLd }) {
+function injectPageHtml(template, { html, title, description, canonical, ogType, ogImage, jsonLd }) {
   const safeTitle = escapeHtmlText(title);
   const safeTitleAttr = escapeHtmlAttr(title);
   const safeDescAttr = escapeHtmlAttr(description);
   const safeCanonical = escapeHtmlAttr(canonical);
+  const safeOgType = escapeHtmlAttr(ogType);
+  const safeOgImage = escapeHtmlAttr(ogImage);
 
   let output = template;
 
@@ -66,6 +86,10 @@ function injectPageHtml(template, { html, title, description, canonical, jsonLd 
   output = output.replace(
     /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/>/,
     `<link rel="canonical" href="${safeCanonical}" />`
+  );
+  output = output.replace(
+    /<meta\s+property="og:type"\s+content="[\s\S]*?"\s*\/>/,
+    `<meta property="og:type" content="${safeOgType}" />`
   );
   output = output.replace(
     /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
@@ -80,12 +104,20 @@ function injectPageHtml(template, { html, title, description, canonical, jsonLd 
     `<meta property="og:url" content="${safeCanonical}" />`
   );
   output = output.replace(
+    /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/,
+    `<meta property="og:image" content="${safeOgImage}" />`
+  );
+  output = output.replace(
     /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/,
     `<meta name="twitter:title" content="${safeTitleAttr}" />`
   );
   output = output.replace(
     /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
     `<meta name="twitter:description" content="${safeDescAttr}" />`
+  );
+  output = output.replace(
+    /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
+    `<meta name="twitter:image" content="${safeOgImage}" />`
   );
   output = output.replace(
     /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
@@ -109,12 +141,10 @@ async function main() {
 
   const template = fs.readFileSync(templatePath, 'utf-8');
   const ssr = await import(pathToFileURL(ssrEntryPath).href);
-  const { ALL_PAGES, DEFAULT_SITE_URL, PAGE_PATHS, SEO_META, getStructuredData, render } = ssr;
+  const { ALL_PAGES, DEFAULT_SITE_URL, PAGE_PATHS, SEO_META, getOgType, getStructuredData, render } = ssr;
 
-  const siteUrl = (process.env.SITE_URL || process.env.APP_URL || DEFAULT_SITE_URL).replace(
-    /\/+$/,
-    ''
-  );
+  const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
+  const ogImage = `${siteUrl}/og-image.jpg`;
   const today = new Date().toISOString().split('T')[0];
 
   for (const page of ALL_PAGES) {
@@ -129,6 +159,8 @@ async function main() {
       title: meta.title,
       description: meta.description,
       canonical,
+      ogType: getOgType(page),
+      ogImage,
       jsonLd,
     });
 
@@ -142,7 +174,6 @@ async function main() {
     console.log(`Prerendered ${routePath} -> ${path.relative(rootDir, outPath)}`);
   }
 
-  // Generate sitemap.xml and robots.txt in dist/ (synced to public/ when using default SITE_URL)
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -166,7 +197,6 @@ async function main() {
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
 
-  // Remove temporary SSR bundle output
   fs.rmSync(ssrDir, { recursive: true, force: true });
   console.log(`Generated sitemap.xml (${ALL_PAGES.length} URLs) and robots.txt for ${siteUrl}`);
 }
